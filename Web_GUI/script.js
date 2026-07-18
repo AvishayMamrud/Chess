@@ -33,43 +33,43 @@ let isProcessing = false;
 
 async function resetGame() {
 	const gameLayout = "RNBQKBNR/PPPPPPPP/8/8/8/8/pppppppp/rnbqkbnr w KQkq - 0 1";
-    await protocol.newGame(gameLayout);
-    const container = document.getElementById('boardContainer');
-    container.innerHTML = "";
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('width', boardSize);
-    svg.setAttribute('height', boardSize);
-    svg.setAttribute('viewBox', `0 0 ${boardSize} ${boardSize}`);
-    svg.id = 'boardSVG';
+	await protocol.newGame(gameLayout);
+	const container = document.getElementById('boardContainer');
+	container.innerHTML = "";
+	const svg = document.createElementNS(svgNS, 'svg');
+	svg.setAttribute('width', boardSize);
+	svg.setAttribute('height', boardSize);
+	svg.setAttribute('viewBox', `0 0 ${boardSize} ${boardSize}`);
+	svg.id = 'boardSVG';
 
-    for (let y = 0; y < rows; y++) {
-        for (let x = cols - 1; x >= 0; x--) {
-            const rect = document.createElementNS(svgNS, 'rect');
-            rect.setAttribute('width', squareSize);
-            rect.setAttribute('height', squareSize);
+	for (let y = 0; y < rows; y++) {
+		for (let x = cols - 1; x >= 0; x--) {
+			const rect = document.createElementNS(svgNS, 'rect');
+			rect.setAttribute('width', squareSize);
+			rect.setAttribute('height', squareSize);
 
-            const isLight = ((x + y) % 2 === 0);
-            rect.setAttribute('fill',
-                isLight ? getComputedStyle(document.documentElement).getPropertyValue('--light') :
-                    getComputedStyle(document.documentElement).getPropertyValue('--dark'));
-            rect.addEventListener('click', addTaskOnClick);
+			const isLight = ((x + y) % 2 === 0);
+			rect.setAttribute('fill',
+				isLight ? getComputedStyle(document.documentElement).getPropertyValue('--light') :
+					getComputedStyle(document.documentElement).getPropertyValue('--dark'));
+			rect.addEventListener('click', addTaskOnClick);
 
-            const g = document.createElementNS(svgNS, 'g');
-            g.id = `g_${y}_${x}`;
-            g.classList.add(CLS_SQUARE);
-            g.setAttribute("transform", `translate(${x * squareSize}, ${y * squareSize})`);
-            g.dataset.y = y;
-            g.dataset.x = x;
+			const g = document.createElementNS(svgNS, 'g');
+			g.id = `g_${y}_${x}`;
+			g.classList.add(CLS_SQUARE);
+			g.setAttribute("transform", `translate(${x * squareSize}, ${y * squareSize})`);
+			g.dataset.y = y;
+			g.dataset.x = x;
 
-            g.appendChild(rect);
-            svg.appendChild(g);
-        }
-    }
+			g.appendChild(rect);
+			svg.appendChild(g);
+		}
+	}
 
-    const pieceGroup = document.createElementNS(svgNS, 'g');
-    pieceGroup.id = 'pieces';
-    svg.appendChild(pieceGroup);
-    container.appendChild(svg);
+	const pieceGroup = document.createElementNS(svgNS, 'g');
+	pieceGroup.id = 'pieces';
+	svg.appendChild(pieceGroup);
+	container.appendChild(svg);
 
 	arrangePiecesByStateString(gameLayout);
 	gameOn = true;
@@ -185,13 +185,13 @@ async function selectColor(color) {
 	if (lowerColor != color) {
 		switchSides();
 	}
-	
+    
 	if (color != Colors.WHITE) {
 		await protocol.askForAIMove();
 	}else{
 		displayMessage("WHITE's turn");
 	}
-	
+    
 	const popup = document.getElementById(POPUP_ID);
 	if (popup.parentNode) popup.parentNode.removeChild(popup);
 
@@ -205,7 +205,7 @@ async function addTaskOnClick(e) {
 async function onSquareClick(e) {
 	console.log(`onSquareClick - ${gameOn}`);
 	if (!gameOn) return;
-	
+    
 	const g = e.target.closest(`.${CLS_SQUARE}`);
 	if(!g) return;
 	const y = Number(g.dataset.y);
@@ -273,7 +273,7 @@ function markLastMove(position) {
 	g.appendChild(rect);
 	lastMovePositions.push(rect);
 }
-	
+    
 function clearPotentialMoves() {
 	markedPositions.forEach(h => {
 		if (h.parentNode) h.parentNode.removeChild(h);
@@ -354,7 +354,7 @@ function handleGameState(currState, row, col) {
 	}else{
 		gameOn = true;
 	}
-	
+    
 	if(gameOn && currState != States.SELECT_PROMOTION) { 
 		toggleColorTurn();
 	}
